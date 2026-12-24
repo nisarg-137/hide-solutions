@@ -18,3 +18,26 @@
   cursor: pointer;
   box-shadow: 0 4px 14px rgba(0,0,0,0.3);
 }
+
+#hs-toast {
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  z-index: 2147483647;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1f2937;
+  color: #fca5a5;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+#hs-toast.hs-toast-show {
+  opacity: 1;
+  transform: translateY(0);
+}

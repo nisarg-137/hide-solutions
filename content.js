@@ -145,6 +145,31 @@
     (document.body || document.documentElement).appendChild(btn);
   }
 
+  // ---- anti-paste: block paste inside the code editor on problem pages ----
+  function showToast(msg) {
+    let t = document.getElementById("hs-toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "hs-toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("hs-toast-show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove("hs-toast-show"), 2200);
+  }
+
+  document.addEventListener("paste", (e) => {
+    if (!URL_OK) return;
+    const target = e.target;
+    if (target && target.closest &&
+        target.closest(".cm-editor, .monaco-editor, textarea")) {
+      e.preventDefault();
+      e.stopPropagation();
+      showToast("Paste disabled — solve it yourself");
+    }
+  }, true);
+
   function init() {
     makeToggle();
     scan();
