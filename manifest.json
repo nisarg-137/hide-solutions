@@ -3,6 +3,10 @@
   "name": "Hide Solutions",
   "version": "0.1.0",
   "description": "Hide solution/editorial sections on coding practice sites",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hide Solutions"
+  },
   "content_scripts": [{
     "matches": ["*://leetcode.com/*"],
     "js": ["content.js"],
