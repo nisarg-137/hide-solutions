@@ -4,6 +4,10 @@ A Chrome extension (Manifest V3) that hides solution, editorial, and hint sectio
 
 Built for honest DSA practice: the temptation of one click shouldn't decide whether you learn the problem or copy the answer.
 
+## Why this exists
+
+Built out of frustration: while grinding DSA, I kept giving in to the solutions tab — and watched friends do the same, or paste AI answers straight into the editor. The first version hid the entire page (question included). This version protects question content and only removes solution/editorial/hint sections.
+
 ## Features
 
 - **Hides solution content** — Solution/Editorial tabs, hint widgets, and explanation sections on LeetCode problem pages
